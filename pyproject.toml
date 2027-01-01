@@ -4,12 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chromologger"
-version = "0.3.1"
+version = "0.3.1.1"
 description = "Chromologger to save your logs in files, now allow encrypt every sigle one log."
 readme = { file = "README.md", content-type = "text/markdown", charset = "utf-8" }
 license = "MIT"
-authors = [{ name = "dev2forge", email = "tutosriveorg@gmail.com" }, { name = "tutosrive", email = "tutosriveorg@gmail.com" }]
-maintainers = [{ name = "tutosrive", email = "tutosriveorg@gmail.com" }]
+authors = [{ name = "tutosrive", email = "tutosriveorg@gmail.com" }]
 keywords = [
     "encrypted log",
     "crypt",
@@ -21,14 +20,12 @@ keywords = [
     "file logger",
     "structured logs",
     "chromologger",
-    "developer tool"
+    "developer tool",
 ]
 
 requires-python = ">=3.8"
 
-dependencies = [
-    "chromolog==0.2.5"
-]
+dependencies = ["chromolog==0.2.5"]
 
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -42,6 +39,7 @@ classifiers = [
     "Topic :: Utilities",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",

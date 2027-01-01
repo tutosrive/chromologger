@@ -9,22 +9,21 @@ from .enums.others import FilesMetadata, LogType
 from .utils.files_manager import FileManager
 from .utils.utils import Utils
 
-__version__ = "0.3.1"
+__version__ = "0.3.1.1"
 __author__ = "tutosrive"
 current_path: str = FileManager.get_abs_dir(__file__)
 
 
 class Logger:
     def __init__(
-            self,
-            log_file_name: str = FilesMetadata.DEFAULT_LOG,
-            env_file: str = FilesMetadata.DEFAULT_ENV,
-            encoding: str = FilesMetadata.DFT_ENCODING,
-            is_debug: bool = True,
+        self,
+        log_file_name: str = FilesMetadata.DEFAULT_LOG,
+        env_file: str = FilesMetadata.DEFAULT_ENV,
+        encoding: str = FilesMetadata.DFT_ENCODING,
+        is_debug: bool = True,
     ) -> None:
         Utils().set_is_debug_mode(is_debug=is_debug)
         self.__self_info()
-        Utils.tmp_print_bg(MessagesEnum.WARN_ENV, LogType.WARN)
         self.log_file_name: str = log_file_name
         self.__encoding: str = encoding
         self.__env_file: str = env_file
@@ -40,7 +39,7 @@ class Logger:
 
     @Utils.show_info_to_user(msg=MessagesEnum.MSG_DOCS, justa_start=True)
     def __self_info(self) -> None:
-        pass
+        Utils.tmp_print_bg(MessagesEnum.WARN_ENV, LogType.WARN)
 
     @Utils.show_info_to_user(msg=MessagesEnum.MSG_OPEN_FILE)
     def __open(self) -> Union[IO, None]:
@@ -105,6 +104,7 @@ class Logger:
     @Utils.is_crypt_available
     def log_decrypt_msg(self, msg: str, decrypt_file_name: str, **kwargs) -> None:
         from cryptography.fernet import InvalidToken
+
         __line_number: int = (
             kwargs["line"] if kwargs and kwargs.__contains__("line") else 0
         )
@@ -133,10 +133,7 @@ class Logger:
     @Utils.show_info_to_user(msg=MessagesEnum.MSG_LOG_DECRYPT_F)
     @Utils.is_crypt_available
     def log_decrypt_file(
-            self,
-            decrypt_file_name: str,
-            encrypted_file: Union[str, None] = None,
-            **kwargs
+        self, decrypt_file_name: str, encrypted_file: Union[str, None] = None, **kwargs
     ) -> None:
         __decrypted: list[str] = []
         __line_number: int = -1

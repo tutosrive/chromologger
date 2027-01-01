@@ -1,4 +1,4 @@
-# v0.3.1
+# v0.3.1.1
 """chromologger - Advanced logging module for Python.
 
 This module provides a complete and easy-to-use solution for logging...
@@ -17,7 +17,7 @@ Requirements:
     - chromolog==0.2.5 (For colorized output on console)
 
 Version:
-    - v0.3.1: Check [this](https://github.com/tutosrive/chromologger/blob/master/CHANGELOG.md#030---2026-12-20) for docs
+    - v0.3.1.1: Check [this](https://github.com/tutosrive/chromologger/blob/master/CHANGELOG.md#030---2026-12-20) for docs
 
 Example:
     >>> from chromologger import Logger
@@ -32,9 +32,10 @@ Example:
 Visit: [chromologger](https://docs.dev2forge.is-a.software/chromologger)
 
 @author tusrive
-@version 0.3.1
+@version 0.3.1.1
 @since 2024
 """
+
 from .enums.others import LogType
 from .main import Logger, __author__, __version__
 
