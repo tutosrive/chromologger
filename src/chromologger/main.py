@@ -9,7 +9,7 @@ from .enums.others import FilesMetadata, LogType
 from .utils.files_manager import FileManager
 from .utils.utils import Utils
 
-__version__ = "0.3.1.1"
+__version__ = "0.3.1.2"
 __author__ = "tutosrive"
 current_path: str = FileManager.get_abs_dir(__file__)
 
@@ -39,7 +39,7 @@ class Logger:
 
     @Utils.show_info_to_user(msg=MessagesEnum.MSG_DOCS, justa_start=True)
     def __self_info(self) -> None:
-        Utils.tmp_print_bg(MessagesEnum.WARN_ENV, LogType.WARN)
+        pass
 
     @Utils.show_info_to_user(msg=MessagesEnum.MSG_OPEN_FILE)
     def __open(self) -> Union[IO, None]:
